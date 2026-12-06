@@ -4,6 +4,12 @@ Image permutation experiment inspired by [obamify](https://github.com/Spu7Nix/ob
 
 Rearrange the pixels of a source image to approximate any user-selected target. Every RGBA pixel at the working resolution is preserved exactly.
 
+## Demo
+
+<p align="center"><img src="assets/cuilijunify-demo.gif" width="288" alt="Progressive rearrangement of a programming-language meme into a portrait"></p>
+
+A five-frame demonstration using recursive RGB matching and successive pixel swaps on a 72 × 108 grid. The input is resampled and quantized to six colors for GIF encoding before permutation; every decoded frame has the same RGB histogram. The original target photograph is not bundled.
+
 ## Run
 
 Open `index.html` through a static HTTP server:
