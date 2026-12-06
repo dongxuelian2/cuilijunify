@@ -6,9 +6,9 @@ Rearrange the pixels of a source image to approximate any user-selected target. 
 
 ## Demo
 
-<p align="center"><img src="assets/cuilijunify-demo.gif" width="288" alt="Progressive rearrangement of a programming-language meme into a portrait"></p>
+<p align="center"><img src="assets/cuilijunify-demo.gif" width="444" alt="Progressive rearrangement of a programming-language meme into a portrait"></p>
 
-A five-frame demonstration using recursive RGB matching and successive pixel swaps on a 72 × 108 grid. The input is resampled and quantized to six colors for GIF encoding before permutation; every decoded frame has the same RGB histogram. The original target photograph is not bundled.
+The HD demonstration uses 33 frames at the source resolution of 444 × 663, with 256-color quantization before permutation and contrast-enhanced target luminance rank matching. Every decoded frame preserves the quantized source RGB histogram. The original target photograph is not bundled.
 
 ## Run
 
