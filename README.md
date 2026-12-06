@@ -6,9 +6,15 @@ Rearrange the pixels of a source image to approximate any user-selected target. 
 
 ## Demo
 
-<p align="center"><img src="assets/cuilijunify-demo.gif" width="444" alt="Progressive rearrangement of a programming-language meme into a portrait"></p>
+<table>
+<tr>
+<td width="50%" align="center"><img src="assets/cuilijunify-demo.gif" width="444" alt="Programming meme permutation"></td>
+<td width="50%" align="center"><img src="assets/cuilijunify-demo-2.gif" width="444" alt="Second image permutation"></td>
+</tr>
+<tr><td align="center">Demo A</td><td align="center">Demo B</td></tr>
+</table>
 
-The HD demonstration uses 33 frames at the source resolution of 444 × 663, with 256-color quantization before permutation and contrast-enhanced target luminance rank matching. Every decoded frame preserves the quantized source RGB histogram. The original target photograph is not bundled.
+Demo A uses 33 frames at the source resolution of 444 × 663, with 256-color quantization before permutation and contrast-enhanced target luminance rank matching. Every decoded frame preserves the quantized source RGB histogram. Demo B uses 25 frames at 783 × 1200, with luminance rank matching and chroma refinement within rank bands. Both demos preserve the quantized RGB histogram in every frame. The original target photograph is not bundled.
 
 ## Run
 
