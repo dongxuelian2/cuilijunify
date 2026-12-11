@@ -14,7 +14,7 @@ Rearrange the pixels of a source image to approximate any user-selected target. 
 <tr><td align="center">Demo A</td><td align="center">Demo B</td></tr>
 </table>
 
-Demo A uses 33 frames at the source resolution of 444 × 663, with 256-color quantization before permutation and contrast-enhanced target luminance rank matching. Every decoded frame preserves the quantized source RGB histogram. Demo B uses 25 frames at 783 × 1200, with luminance rank matching and chroma refinement within rank bands. Both demos preserve the quantized RGB histogram in every frame. The original target photograph is not bundled.
+Both GIFs use continuous curved particle paths, staggered departures and spatial matching of equal-colored pixels. Demo A retains 444 × 663; Demo B retains 783 × 1200. The first and final frames are pixel-identical to the previous examples. Overlap and gaps during transit are visualization effects, so intermediate raster histograms need not match the source. The original target photograph is not bundled.
 
 ## Run
 
@@ -30,10 +30,17 @@ Visit http://localhost:8000, select two images and choose a solver. Processing i
 
 - **Recursive color matching:** balanced partitions along the widest RGB range, followed by rank matching; approximately O(N log² N) time.
 - **Exact assignment:** Hungarian algorithm minimizing summed squared RGB error, O(N³) time; capped at 1024 pixels.
-- **Directed pixel transport:** each source pixel follows its assigned destination along a continuous, deterministic curved path, with staggered departures. The preview permits overlaps and gaps while particles move; the initial and final raster and the exported result are exact. The GIFs above show the earlier swap-based demonstrations.
+- **Directed pixel transport:** each source pixel follows its assigned destination along a continuous, deterministic curved path, with staggered departures. The preview permits overlaps and gaps while particles move; the initial and final raster and the exported result are exact.
 - **Inverse:** the inverse permutation restores the source pixel array.
 
 Images are sampled onto a common square grid before solving. Conservation applies to the sampled source, not the original full-resolution file. RGB error ignores alpha, but all four channels move together. The target is selected locally rather than bundled.
+
+## Regenerate demo GIFs
+
+```sh
+python3 -m pip install numpy Pillow
+python3 scripts/render_transport_demos.py assets/cuilijunify-demo.gif assets/cuilijunify-demo-2.gif
+```
 
 ## Tests
 
