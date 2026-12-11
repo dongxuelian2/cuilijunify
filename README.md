@@ -30,7 +30,7 @@ Visit http://localhost:8000, select two images and choose a solver. Processing i
 
 - **Recursive color matching:** balanced partitions along the widest RGB range, followed by rank matching; approximately O(N log² N) time.
 - **Exact assignment:** Hungarian algorithm minimizing summed squared RGB error, O(N³) time; capped at 1024 pixels.
-- **Progressive view:** a series of swaps transforms the source into the result; each intermediate frame remains a permutation.
+- **Directed pixel transport:** each source pixel follows its assigned destination along a continuous, deterministic curved path, with staggered departures. The preview permits overlaps and gaps while particles move; the initial and final raster and the exported result are exact. The GIFs above show the earlier swap-based demonstrations.
 - **Inverse:** the inverse permutation restores the source pixel array.
 
 Images are sampled onto a common square grid before solving. Conservation applies to the sampled source, not the original full-resolution file. RGB error ignores alpha, but all four channels move together. The target is selected locally rather than bundled.
@@ -38,7 +38,7 @@ Images are sampled onto a common square grid before solving. Conservation applie
 ## Tests
 
 ```sh
-node --test test/core.test.mjs
+node --test test/*.test.mjs
 ```
 
 MIT license for the source code. Inspired by the original obamify project; this is an independent implementation.
